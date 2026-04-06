@@ -107,7 +107,7 @@ const FileUpload = () => {
 
         // Use org_id directly from URL params
         return axios.post(
-          `http://localhost:8080/api/accessibility/upload/${org_id}`,
+          `${process.env.REACT_APP_API_BASE_URL}/accessibility/upload/${org_id}`,
           formData,
           {
             headers: {

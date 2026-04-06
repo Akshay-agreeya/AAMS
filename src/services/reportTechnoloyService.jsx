@@ -2,7 +2,7 @@
 
 export const fetchTestingEnvironment = async (assessmentId) => {
   const response = await fetch(
-    `http://localhost:8080/api/accessibility/report/${assessmentId}`
+    `${process.env.REACT_APP_API_BASE_URL}/accessibility/report/${assessmentId}`
   );
 
   if (!response.ok) {

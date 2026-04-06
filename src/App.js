@@ -45,12 +45,15 @@ import { View } from 'lucide-react';
 // import Test from './PDF/Component/Test.js';
 import ViewAllIssues from './pages/ViewAllIssues.jsx';
 import DetailedIssue from './pages/DetailedIssue.jsx';
+import PDFDashboard from './pages/PDFDashboard/PDFDashboard';
+
+
 
 export const routesMap = [
     { path: "/", element: <Login /> },
     { path: "/login", element: <Login /> },
     { path: "/pdfcrawler", element: <PdfCrawler /> },
-
+{ path: "/pdf-dashboard", element: <PrivateRoute element={PDFDashboard} />, breadcrumb: "PDF Dashboard" }, // ✅ Add this
     { path: "/uploadexcle", element: <UploadExcel /> },
     
     { path: "/accessibility-report", element: <PrivateRoute element={AccessibilityReport} />, breadcrumb: "Accessibility Report"},

@@ -20,7 +20,7 @@ function InfoBlock({ title, text, isInstances, screenshotPath }) {
           backgroundColor: '#f9f9f9',
         }}>
           <img 
-            src={`http://localhost:8080${screenshotPath}`}
+            src={`${process.env.REACT_APP_API_BASE_URL}${screenshotPath}`}
             alt="Issue Screenshot"
             style={{
               width: '100%',
