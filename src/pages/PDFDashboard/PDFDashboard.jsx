@@ -11,7 +11,8 @@ const fmtDate  = s => { if (!s) return "—"; return new Date(s).toLocaleDateStr
 // ─── CSV Export ───────────────────────────────────────────────────────────────
 function exportToCSV(data) {
   const rows = [["Folder", "File Name", "Pages", "Size (KB)", "Last Modified"]];
-  data.folders.forEach(f => {
+  // data.folders.forEach(f => {
+    (data?.folders || []).forEach(f => {
     f.pdfs.forEach(p => {
       rows.push([f.name, p.name, p.pages, Math.round(p.size / 1024), fmtDate(p.lastModified)]);
     });
@@ -108,8 +109,11 @@ function FolderCard({ folder, color, totalPdfs, onPreview }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const share = totalPdfs ? Math.round((folder.pdfCount / totalPdfs) * 100) : 0;
-  const filtered = folder.pdfs.filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
-
+  // const filtered = folder.pdfs.filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
+  // const filtered = (folder.pdfs || []).filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
+const filtered = (folder.pdfs || []).filter(p =>
+  (p.name || "").toLowerCase().includes(search.toLowerCase())
+);
   return (
     <div className="folder-card-full">
       {/* ── Card header with color accent ── */}
@@ -233,9 +237,17 @@ export default function PDFDashboard() {
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
-  const avgPages = data ? Math.round(data.totalPages / (data.totalPdfs || 1)) : 0;
-  const maxPages = data ? Math.max(...data.folders.map(f => f.totalPages)) : 1;
-  const maxPdfs  = data ? Math.max(...data.folders.map(f => f.pdfCount))  : 1;
+  // const avgPages = data ? Math.round(data.totalPages / (data.totalPdfs || 1)) : 0;
+  // const maxPages = data ? Math.max(...data.folders.map(f => f.totalPages)) : 1;
+  // const maxPdfs  = data ? Math.max(...data.folders.map(f => f.pdfCount))  : 1;
+
+
+  const folders = data?.folders || [];
+
+const avgPages = data ? Math.round(data.totalPages / (data.totalPdfs || 1)) : 0;
+const maxPages = folders.length ? Math.max(...folders.map(f => f.totalPages)) : 1;
+const maxPdfs  = folders.length ? Math.max(...folders.map(f => f.pdfCount))  : 1;
+
 
   return (
     <Layout>
@@ -327,9 +339,10 @@ export default function PDFDashboard() {
                     <div className="dashGraphicContainerWhite">
                       <div className="heading">Distribution</div>
                       <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                        <DonutChart folders={data.folders} />
+                        {/* <DonutChart folders={data.folders} /> */}
+                        <DonutChart folders={data?.folders || []} />
                         <div style={{ marginTop: 16, width: "100%" }}>
-                          {data.folders.map((f, i) => (
+                          {(data?.folders || []).map((f, i) => (
                             <div key={f.id} className="pdf-legend-row">
                               <div className="pdf-legend-dot" style={{ background: ACCENT[i % ACCENT.length] }} />
                               <span className="pdf-legend-name">{f.name}</span>
@@ -345,7 +358,7 @@ export default function PDFDashboard() {
                   <div className="col-12 col-lg-3">
                     <div className="dashGraphicContainerWhite">
                       <div className="heading">PDF Count by Folder</div>
-                      {data.folders.map((f, i) => (
+                      {(data?.folders || []).map((f, i) => (
                         <div key={f.id} className="progress-item">
                           <div className="progress-label">
                             <span>{f.name}</span>
@@ -369,7 +382,7 @@ export default function PDFDashboard() {
                   <div className="col-12 col-lg-3">
                     <div className="dashGraphicContainerWhite">
                       <div className="heading">Total Pages by Folder</div>
-                      {data.folders.map((f, i) => (
+                      {(data?.folders || []).map((f, i) => (
                         <div key={f.id} className="progress-item">
                           <div className="progress-label">
                             <span>{f.name}</span>
@@ -406,7 +419,7 @@ export default function PDFDashboard() {
                           </tr>
                         </thead>
                         <tbody>
-                          {data.folders.map((f, i) => (
+                          {(data?.folders || []).map((f, i) => (
                             <tr key={f.id}>
                               <td>
                                 <div className="pdf-summary-name">
@@ -446,7 +459,7 @@ export default function PDFDashboard() {
                   </div>
                 </div>
                 <div className="row">
-                  {data.folders.map((f, i) => (
+                  {(data?.folders || []).map((f, i) => (
                     <div className="col-12 col-lg-4 mb-3" key={f.id}>
                       <FolderCard
                         folder={f}
