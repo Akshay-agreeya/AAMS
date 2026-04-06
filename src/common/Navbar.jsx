@@ -21,6 +21,8 @@ const Navbar = () => {
     reports: '/reports',
     pdf: '/PDFcrawler',
     pdfcrawler:'/PDFcrawler',
+    pdf_dashboard: '/pdf-dashboard',
+
     
     my_product: '/myproduct'
   }

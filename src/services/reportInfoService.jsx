@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:8080/api/accessibility";
+const API_BASE_URL = `${process.env.REACT_APP_API_BASE_URL}/accessibility`;
 
 export const fetchTopIssues = async (assessmentId) => {
   const res = await axios.get(
